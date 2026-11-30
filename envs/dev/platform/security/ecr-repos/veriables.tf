@@ -1,3 +1,4 @@
+
 variable "aws_region" {
   type    = string
   default = "us-east-1"
@@ -23,12 +24,6 @@ variable "repositories" {
     "user",
     "payment",
     "shipping",
-    "dispatch",
-    "mongodb",
-    "redis",
-    "mysql",
-    "rabbitmq"
+    "dispatch"
   ]
-
-
 }
