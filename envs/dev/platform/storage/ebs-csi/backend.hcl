@@ -1,6 +1,6 @@
-bucket         = "roboshop-tf-state-optimusprime"
+bucket         = "roboshop-tf-state-072128243585"
 key            = "roboshop/dev/platform/storage/ebs-csi/terraform.tfstate"
 dynamodb_table = "roboshop-tf-lock"
-region         = "us-east-1"
+region         = "ap-southeast-2"
 encrypt        = true
 
