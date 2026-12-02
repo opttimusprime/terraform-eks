@@ -24,6 +24,5 @@ variable "repositories" {
     "user",
     "payment",
     "shipping",
-    "dispatch"
   ]
 }
