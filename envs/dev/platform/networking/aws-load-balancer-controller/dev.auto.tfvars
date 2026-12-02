@@ -1,7 +1,7 @@
 
 project     = "roboshop"
 environment = "dev"
-aws_region  = "us-east-1"
+aws_region  = "ap-southeast-2"
 
 cluster_name = "roboshop-dev-eks"
 
