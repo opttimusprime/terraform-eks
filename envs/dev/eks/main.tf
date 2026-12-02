@@ -40,6 +40,8 @@ module "eks" {
       }
     }
 
+    # EKS access for Jenkins service account
+    # Needs to be commented as Jenkins is not yet deployed in the dev environment
     jenkins = {
       principal_arn = data.terraform_remote_state.jenkins.outputs.jenkins_role_arn
     
