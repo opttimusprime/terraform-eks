@@ -4,3 +4,4 @@ dynamodb_table = "roboshop-tf-lock"
 region         = "ap-southeast-2"
 encrypt        = true
 
+allowed_account_ids = ["072128243585"]
