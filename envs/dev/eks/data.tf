@@ -8,7 +8,7 @@ data "terraform_remote_state" "vpc" {
   config = {
     bucket = "roboshop-tf-state-optimusprime"
     key    = "roboshop/dev/bootstrap/vpc/terraform.tfstate"
-    region = "us-east-1"
+    region = "ap-southeast-2"
   }
 }
 
@@ -18,7 +18,7 @@ data "terraform_remote_state" "k8s_workstation" {
   config = {
     bucket = "roboshop-tf-state-optimusprime"
     key    = "roboshop/dev/bootstrap/k8s-workstation/terraform.tfstate"
-    region = "us-east-1"
+    region = "ap-southeast-2"
   }
 }
 
@@ -28,6 +28,6 @@ data "terraform_remote_state" "jenkins" {
   config = {
     bucket = "roboshop-tf-state-optimusprime"
     key    = "jenkins/terraform.tfstate"
-    region = "us-east-1"
+    region = "ap-southeast-2"
   }
 }
