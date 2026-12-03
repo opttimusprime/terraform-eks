@@ -25,37 +25,38 @@ module "eks" {
   enable_cluster_creator_admin_permissions = false
 
   # EKS access entries
-  access_entries = {
-    k8s_workstation = {
-      principal_arn = data.terraform_remote_state.k8s_workstation.outputs.k8s_workstation_role_arn
+  access_entries = merge(
+    {
+      k8s_workstation = {
+        principal_arn = data.terraform_remote_state.k8s_workstation.outputs.k8s_workstation_role_arn
 
-      policy_associations = {
-        admin = {
-          policy_arn = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
+        policy_associations = {
+          admin = {
+            policy_arn = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
 
-          access_scope = {
-            type = "cluster"
+            access_scope = {
+              type = "cluster"
+            }
           }
         }
       }
-    }
+    },
+    var.enable_jenkins_access ? {
+      jenkins = {
+        principal_arn = data.terraform_remote_state.jenkins[0].outputs.jenkins_role_arn
 
-    # EKS access for Jenkins service account
-    # Needs to be commented as Jenkins is not yet deployed in the dev environment
-    jenkins = {
-      principal_arn = data.terraform_remote_state.jenkins.outputs.jenkins_role_arn
-    
-      policy_associations = {
-        admin = {
-          policy_arn = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
-    
-          access_scope = {
-            type = "cluster"
+        policy_associations = {
+          admin = {
+            policy_arn = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
+
+            access_scope = {
+              type = "cluster"
+            }
           }
         }
       }
-    }
-  }
+    } : {}
+  )
 
   # EKS managed node groups
   eks_managed_node_groups = {
