@@ -23,6 +23,7 @@ data "terraform_remote_state" "k8s_workstation" {
 }
 
 data "terraform_remote_state" "jenkins" {
+  count   = var.enable_jenkins_access ? 1 : 0
   backend = "s3"
 
   config = {
