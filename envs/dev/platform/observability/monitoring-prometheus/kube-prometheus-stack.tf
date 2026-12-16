@@ -1,9 +1,10 @@
 resource "helm_release" "monitoring" {
-  name       = "monitoring"
-  namespace  = kubernetes_namespace.monitoring.metadata[0].name
+  name      = "monitoring"
+  namespace = kubernetes_namespace.monitoring.metadata[0].name
 
   repository = "https://prometheus-community.github.io/helm-charts"
   chart      = "kube-prometheus-stack"
+  version    = "96.3.0"
 
   create_namespace = false
   wait             = true
@@ -11,9 +12,17 @@ resource "helm_release" "monitoring" {
 
   values = [
     yamlencode({
+
       prometheus = {
         prometheusSpec = {
           retention = "7d"
+
+          resources = {
+            requests = {
+              cpu    = "250m"
+              memory = "512Mi"
+            }
+          }
 
           storageSpec = {
             volumeClaimTemplate = {
@@ -33,8 +42,14 @@ resource "helm_release" "monitoring" {
       }
 
       grafana = {
-        enabled       = true
-        adminPassword = var.grafana_admin_password
+        enabled = true
+
+        resources = {
+          requests = {
+            cpu    = "100m"
+            memory = "256Mi"
+          }
+        }
 
         persistence = {
           enabled          = true
@@ -51,6 +66,14 @@ resource "helm_release" "monitoring" {
 
       alertmanager = {
         alertmanagerSpec = {
+
+          resources = {
+            requests = {
+              cpu    = "50m"
+              memory = "128Mi"
+            }
+          }
+
           storage = {
             volumeClaimTemplate = {
               spec = {
@@ -67,8 +90,40 @@ resource "helm_release" "monitoring" {
           }
         }
       }
+
+      prometheusOperator = {
+        resources = {
+          requests = {
+            cpu    = "100m"
+            memory = "128Mi"
+          }
+        }
+      }
+
+      "kube-state-metrics" = {
+        resources = {
+          requests = {
+            cpu    = "50m"
+            memory = "128Mi"
+          }
+        }
+      }
+
+      "prometheus-node-exporter" = {
+        resources = {
+          requests = {
+            cpu    = "50m"
+            memory = "64Mi"
+          }
+        }
+      }
     })
   ]
+
+  set_sensitive {
+    name  = "grafana.adminPassword"
+    value = var.grafana_admin_password
+  }
 
   depends_on = [
     kubernetes_namespace.monitoring
