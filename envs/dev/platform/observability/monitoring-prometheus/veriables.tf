@@ -13,6 +13,11 @@ variable "aws_region" {
   type        = string
 }
 
+variable "aws_account_id" {
+  description = "Target AWS account ID"
+  type        = string
+}
+
 variable "remote_state_bucket" {
   description = "Terraform remote state bucket"
   type        = string
@@ -28,12 +33,8 @@ variable "acm_certificate_arn" {
   type        = string
 }
 
-variable "allowed_ingress_cidr" {
-  description = "Allowed CIDR for Grafana and Prometheus access"
-  type        = string
-}
-
 variable "grafana_admin_password" {
-  type      = string
-  sensitive = true
+  description = "Grafana administrator password"
+  type        = string
+  sensitive   = true
 }

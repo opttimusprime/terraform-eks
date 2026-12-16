@@ -3,7 +3,7 @@ data "terraform_remote_state" "eks" {
 
   config = {
     bucket = var.remote_state_bucket
-    key    = "dev/eks/terraform.tfstate"
+    key    = "roboshop/dev/eks/terraform.tfstate"
     region = var.aws_region
   }
 }
