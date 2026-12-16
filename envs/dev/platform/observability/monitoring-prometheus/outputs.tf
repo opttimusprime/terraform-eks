@@ -15,5 +15,6 @@ output "grafana_url" {
 }
 
 output "prometheus_url" {
-  value = "https://prometheus.${var.domain_name}"
+  description = "Internal Prometheus service URL"
+  value       = "http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090"
 }
