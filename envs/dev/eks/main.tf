@@ -72,9 +72,13 @@ module "eks" {
 
   # Core Kubernetes add-ons
   cluster_addons = {
-    coredns    = {}
-    kube-proxy = {}
-    vpc-cni    = {}
+    coredns    = { addon_version = "v1.13.2-eksbuild.75" }
+    kube-proxy = { addon_version = "v1.35.3-eksbuild.69" }
+    vpc-cni    = { addon_version = "v1.22.4-eksbuild.14" }
+
+    metrics-server = {
+      addon_version = "v0.9.1-eksbuild.4"
+    }
   }
 
   # Cluster security group rules
@@ -107,6 +111,15 @@ module "eks" {
       to_port     = 0
       type        = "ingress"
       self        = true
+    }
+
+    ingress_metrics_server = {
+      description                   = "Allow EKS control plane to access Metrics Server"
+      protocol                      = "tcp"
+      from_port                     = 10251
+      to_port                       = 10251
+      type                          = "ingress"
+      source_cluster_security_group = true
     }
   }
 
