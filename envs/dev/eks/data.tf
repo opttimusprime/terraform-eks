@@ -32,3 +32,13 @@ data "terraform_remote_state" "jenkins" {
     region = "ap-southeast-2"
   }
 }
+
+# Retrieve private subnet details for AZ-specific node groups
+
+data "aws_subnet" "private" {
+  for_each = toset(
+    data.terraform_remote_state.vpc.outputs.private_subnets
+  )
+
+  id = each.value
+}

@@ -58,15 +58,38 @@ module "eks" {
     } : {}
   )
 
-  # EKS managed node groups
+  # ============================================================
+  # AZ-SPECIFIC EKS MANAGED NODE GROUPS
+  # ============================================================
+
   eks_managed_node_groups = {
-    blue = {
+
+    # Availability Zone A
+    blue-2a = {
       min_size     = 0
-      max_size     = 4
-      desired_size = 3
+      max_size     = 2
+      desired_size = 1
 
       instance_types = ["c7i-flex.large"]
       capacity_type  = "ON_DEMAND"
+
+      subnet_ids = [
+        local.private_subnets_by_az["${var.aws_region}a"]
+      ]
+    }
+
+    # Availability Zone B
+    blue-2b = {
+      min_size     = 0
+      max_size     = 2
+      desired_size = 2
+
+      instance_types = ["c7i-flex.large"]
+      capacity_type  = "ON_DEMAND"
+
+      subnet_ids = [
+        local.private_subnets_by_az["${var.aws_region}b"]
+      ]
     }
   }
 

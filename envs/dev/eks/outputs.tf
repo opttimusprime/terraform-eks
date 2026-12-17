@@ -25,3 +25,13 @@ output "cluster_certificate_authority_data" {
 output "cluster_oidc_issuer_url" {
   value = module.eks.cluster_oidc_issuer_url
 }
+
+# EKS managed node group names
+output "node_group_names" {
+  description = "EKS managed node group names"
+
+  value = {
+    for key, group in module.eks.eks_managed_node_groups :
+    key => split(":", group.node_group_id)[1]
+  }
+}
